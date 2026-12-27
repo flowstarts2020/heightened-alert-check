@@ -308,7 +308,9 @@ function drawStart(){
   $('startP').textContent="You haven't missed it. CSA set no deadline. It asked every organisation to act now, and attackers don't wait.";
   const h=el('p','hint','If you run Windows web servers (IIS), check those first. A patch does not remove an attacker who is already in, so look for signs of a break-in too. '),a=el('a','','CSA alert on IIS, December 2026');
   a.href='https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-180/';a.target='_blank';a.rel='noopener';h.append(a);
-  $('firstStep').replaceChildren(tick(FIRST),h);
+  const h2=el('p','hint','Also check '),al=(n,x)=>{const k=el('a','',x);k.href='https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-'+n+'/';k.target='_blank';k.rel='noopener';return k};
+  h2.append(al(184,'Cisco firewalls'),', ',al(182,'F5 BIG-IP'),' and ',al(178,'Microsoft Exchange Server'),'. CSA says attackers are using flaws in these too.');
+  $('firstStep').replaceChildren(tick(FIRST),h,h2);
   $('plan-'+state.plan).checked=true;$('planP').textContent=p[1];
   $('sprint').replaceChildren(...[BEFORE,...p[2]].map(([h,d,list])=>{const c=el('div','card day'),k=el('h3','',h);if(d&&dated)k.append(' ',el('span','',d));c.append(k,...list.map(x=>tick(x,dated)));
     if(dated&&h.startsWith('Week 1'))c.append(el('p','sub','Fri 1 Jan: public holiday'));return c}));
