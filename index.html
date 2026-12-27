@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Heightened Alert Readiness Check</title>
+<meta name="claude:search" content="A readiness check for smaller organisations in Singapore, based on the four measures in CSA's open letter of 23 December 2026: Lock Down, Find First, Fix Fast and Be Ready. It opens with a two-week plan and a three-day sprint for a small team that has not started. A person then answers 19 plain questions, sees the gaps with the most urgent first, gives each an owner and a due date, and makes a one-page summary for the boss or board. Navy and teal, four tabs. An independent tool, not an official CSA one.">
+<meta name="description" content="Start with a two-week plan or a three-day sprint, then answer 19 plain questions based on CSA's four measures, see your gaps with the most urgent first, and make a one-page summary for your boss or board.">
+<style>
+:root{color-scheme:light;--ink:#0F172A;--muted:#475569;--paper:#F6F7F9;--card:#fff;--line:#E2E8F0;--edge:#94A3B8;--teal:#0F766E;--navy:#0F172A;--mint:#5EEAD4;--red:#9F1239;--amber:#92400E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+a{color:var(--teal)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h2{font-size:24px;line-height:1.25}
+.sub{font-size:14px;color:var(--muted)}
+.wrap{max-width:960px;margin:0 auto;padding-inline:16px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--edge);background:var(--card);font-weight:600;font-size:15px}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.danger{color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header{background:var(--navy);color:#F8FAFC;padding:18px 0 24px}
+header a{color:var(--mint)}
+.name{font-size:14px;color:#CBD5E1}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.1;letter-spacing:-.01em;margin:10px 0 10px;text-wrap:balance}
+header .lead{color:#E2E8F0;max-width:62ch}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.tile{border:0;text-align:start;background:#1E293B;color:#fff;border-radius:12px;padding:12px 14px}
+.tile b{display:block;font-size:18px}
+.tile span{font-size:13px;color:#CBD5E1}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#475569;margin:8px 0 6px}
+.bar i{display:block}
+.bar .ok{background:var(--mint)}.bar .gap{background:#FB7185}
+.help{background:#FFE4E6;color:#881337;padding:10px 0;font-size:15px}
+.help a{color:#881337;font-weight:700;white-space:nowrap}
+nav{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:2}
+nav .wrap{display:flex;gap:4px}
+nav button{flex:1;border:0;background:none;min-height:52px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;padding:6px 4px}
+nav button[aria-current]{color:var(--ink);border-color:var(--teal)}
+main{padding-block:20px 32px}
+.note{border-radius:12px;padding:12px 14px;margin-bottom:16px;background:#FEF9C3;color:#713F12;font-size:15px}
+.note .row{margin-top:8px}
+.warn{background:#FFE4E6;color:#881337}
+.measure{scroll-margin-top:64px;margin-bottom:32px}
+.measure>p{color:var(--muted);margin:2px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;font-weight:600;font-size:17px;line-height:1.4}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.opts label{position:relative;border:1px solid var(--edge);border-radius:999px;min-height:44px;display:flex;align-items:center;padding:6px 15px;font-size:15px;cursor:pointer}
+.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opts label:has(:checked){background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.opts label:has(:focus-visible){outline:3px solid #2563EB;outline-offset:2px}
+.tell{font-size:14px;color:var(--muted);margin-top:10px}
+.risks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.risks p{font-size:14px;color:var(--muted)}.risks b{display:block;color:var(--ink);font-size:16px}
+.tick{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;min-height:44px}
+.tick input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--teal)}
+.tick:has(:checked) .t{color:var(--muted);text-decoration:line-through}
+.hint{font-size:14px;color:var(--muted);padding:0 0 10px 36px}
+.day h3{font-size:19px;margin-bottom:8px}.day h3 span{font-size:14px;font-weight:400;color:var(--muted)}
+.ask{background:var(--navy);color:#fff;border-radius:14px;padding:16px;margin-bottom:12px}.ask p:last-child{font-size:20px;line-height:1.35;font-weight:600;margin-top:4px}
+.habits{padding-left:20px;margin:0 0 12px}
+.when{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.first{border:2px solid var(--teal)}
+.group{margin:24px 0 10px;font-size:19px}
+.gap h3{font-size:17px;line-height:1.4}
+.tag{font-size:13px;font-weight:600;color:var(--muted)}
+.tag .no{color:var(--red)}.tag .partly,.tag .unsure{color:var(--amber)}
+.late{color:var(--red);font-weight:600}
+label.f{display:block;font-size:14px;font-weight:600;margin-top:12px}
+label.f input,label.f textarea{display:block;width:100%;margin-top:4px;font-weight:400;font-size:16px;border:1px solid var(--edge);border-radius:10px;background:#fff;padding:9px 11px;min-height:44px}
+label.f textarea{resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.gap .row{margin-top:12px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,4vw,36px);margin-top:16px}
+.sheet h2{font-size:26px}
+.sheet h3{font-size:17px;margin:20px 0 6px}
+.sheet .find{font-size:19px;line-height:1.4;font-weight:600;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;vertical-align:top;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted)}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+summary::before{content:"+";width:20px;color:var(--teal);font-size:20px}
+details[open]>summary::before{content:"\2212"}
+details p,details li{margin-top:8px}
+footer{font-size:14px;color:var(--muted);padding-bottom:90px}
+footer p{margin-top:8px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--navy);color:#fff;border-radius:12px;padding:8px 16px;font-size:15px;display:flex;gap:10px;align-items:center;min-height:52px;box-shadow:0 0 0 1px #475569;z-index:5}
+#toast button{min-height:44px;border:0;background:none;color:var(--mint);font-weight:700}
+@media(max-width:640px){.risks{grid-template-columns:minmax(0,1fr)}nav button{font-size:15px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}
+#sheet .gaps thead{display:none}#sheet .gaps tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}#sheet .gaps td{display:block;border:0;padding:1px 0}#sheet .gaps td::before{content:attr(data-l) ": ";color:var(--muted);font-size:13px}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff;font-size:12px}header,nav,.help,footer,.noprint,#toast{display:none!important}main{padding:0}.wrap{max-width:none;padding:0}.sheet{border:0;padding:0;margin:0}table{font-size:11.5px}.sheet h2{font-size:20px}.sheet .find{font-size:14px}.sheet h3{font-size:13px;margin:12px 0 4px}th,td{padding:4px 8px 4px 0}tr{break-inside:avoid}.sub{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="name">Build #7 · For smaller organisations in Singapore</p>
+  <h1>Heightened Alert Readiness Check</h1>
+  <p class="lead">On 23 December 2026, CSA raised the national cyber threat alert level and <a href="https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat/" target="_blank" rel="noopener">asked every organisation to do four things now</a>. Find out where you stand on each one.</p>
+  <div class="tiles" id="tiles"></div>
+</div></header>
+<div class="help"><div class="wrap">Under attack now? Call the Cyber Incident Helpline: <a href="tel:+6568909555">6890 9555</a></div></div>
+<nav aria-label="Steps"><div class="wrap">
+  <button type="button" data-v="start">1. Start</button><button type="button" data-v="answer">2. Answer</button><button type="button" data-v="fix" id="navFix">3. Fix</button><button type="button" data-v="report">4. Report</button>
+</div></nav>
+<main class="wrap">
+  <p class="note warn noprint" id="noSave" role="alert" hidden>This browser is not saving your answers. Download a backup before you close the page.</p>
+  <div class="note noprint" id="exNote" hidden>You are looking at a made-up example. <div class="row"><button class="btn" type="button" id="exClear">Clear it and start mine</button></div></div>
+  <section id="start" hidden>
+    <h2>Haven't started? Do one step today.</h2>
+    <p id="startP" style="margin:6px 0 16px"></p>
+    <div class="ask"><p>If you lead a team, ask them this today:</p><p>Which of our systems can be reached from the internet, and are they all patched?</p></div>
+    <div class="card first"><h3>Do this first</h3><div id="firstStep" style="margin-top:8px"></div></div>
+    <fieldset style="margin:28px 0 14px"><legend style="font-size:24px">How much time do you have?</legend>
+      <div class="opts"><label><input type="radio" name="plan" value="2" id="plan-2">Two weeks</label><label><input type="radio" name="plan" value="3" id="plan-3">Only three days</label></div></fieldset>
+    <p class="sub" style="margin-bottom:12px"><span id="planP"></span> <span id="spN" role="status"></span></p>
+    <div id="sprint"></div>
+    <div class="card"><h3>One more thing that costs nothing</h3><p style="margin-top:6px">Thank the person who reports a phishing email, even when they have already clicked. People who fear blame stay quiet, and that gives an attacker more time.</p></div>
+    <div class="card"><h3>Three risks stay high, even after you do your checks</h3><div class="risks">
+      <p><b>Insider threat</b>Current and former staff, by intent or by mistake. Access builds up, and few companies check who can still reach what.</p>
+      <p><b>Third-party risk</b>Vendors change staff, and the access often stays.</p>
+      <p><b>Shadow AI and shadow IT</b>Staff use tools the company never approved. Company data goes in, and IT can't see it or protect it.</p>
+    </div></div>
+    <details class="card"><summary>Good habits to share with your staff</summary>
+      <ul class="habits" id="habits"><li>Use a different passphrase of at least 12 characters for each account.</li><li>Turn on two-factor authentication, starting with email and banking.</li><li>Update your phone, computer and apps promptly.</li><li>Install ScamShield, and check links before you click.</li><li>If you think it may be a scam, call the ScamShield Helpline: 1799.</li></ul>
+      <button class="btn" type="button" id="copyHabits">Copy for my staff</button></details>
+    <div class="card"><h3>Then go deeper</h3><p style="margin:6px 0 14px">Your plan won't finish the job. Give each leftover item an owner and a date. Ask each department which tools they really use, with no blame. Give people a safe tool that does the job, because a ban alone pushes shadow AI further out of sight. The 19 questions help you find what is left.</p><button class="btn primary" type="button" id="toAnswer">Answer the 19 questions</button></div>
+  </section>
+  <section id="answer" hidden>
+    <div class="note" id="startNote">19 questions. If you don't know, choose "Not sure". That is useful to find out too. <div class="row"><button class="btn" type="button" id="exShow">Show me an example first</button></div></div>
+    <div id="qs"></div>
+    <button class="btn primary" type="button" id="toFix">See my gaps</button>
+  </section>
+  <section id="fix" hidden>
+    <h2 id="fixH"></h2><p class="sub" id="fixP"></p>
+    <div id="gaps"></div>
+  </section>
+  <section id="report" hidden>
+    <div class="noprint">
+      <h2>One page for your boss or board</h2>
+      <label class="f">Organisation name (optional)<input id="org" maxlength="100" autocomplete="off"></label>
+      <label class="f">What do you need from them? (optional)<textarea id="ask" rows="2" maxlength="500" placeholder="For example: approve $2,000 for backup storage"></textarea></label>
+      <div class="row" style="margin-top:14px">
+        <button class="btn primary" type="button" id="print">Print or save as PDF</button>
+        <button class="btn" type="button" id="copy">Copy as text</button>
+        <button class="btn" type="button" id="page">Download page to print</button>
+        <button class="btn" type="button" id="csv">Download all gaps (CSV)</button>
+      </div>
+      <p class="sub" style="margin-top:10px">This page shows where you are weak. Share it only with people who need it.</p>
+    </div>
+    <article class="sheet" id="sheet"></article>
+  </section>
+</main>
+<footer class="wrap">
+  <details><summary>How it works</summary>
+    <p><b>The two-week plan and the three-day sprint</b> are this tool's own suggestions and not CSA checklists. They are a quick start and do not replace the 19 questions, which come from CSA's letter.</p>
+    <p><b>The four measures</b> come from CSA's open letter. The questions put its points into plain words.</p>
+    <p><b>The order of urgency is this tool's own judgement.</b> CSA did not rank its points or set dates. It asked organisations to act now. The first group covers common ways in, known attacks and recovery. The suggested dates are 7, 30 and 90 days, and you can change each one.</p>
+    <p><b>"Not sure" counts as a gap</b>, with 7 days to find out.</p>
+    <p><b>Check again every month.</b> The letter asks for a continuous approach, not a yearly exercise.</p>
+    <p><b>What it can't do.</b> It does not scan or test anything. It relies on your answers, so all "Yes" does not prove you are secure.</p>
+  </details>
+  <details><summary>Where to get help</summary>
+    <p><a href="https://www.cyberresilience.sg/en-US/" target="_blank" rel="noopener">Cyber Resilience Centre</a>: practical guidance for smaller businesses.</p>
+    <p><a href="https://www.csa.gov.sg/our-programmes/support-for-enterprises/sg-cyber-safe-programme/cybersecurity-certification-for-organisations/cyber-essentials/certification-for-the-cyber-essentials-mark/" target="_blank" rel="noopener">Cyber Essentials mark</a>: CSA's certification for basic protection.</p>
+    <p><a href="https://www.csa.gov.sg/our-programmes/support-for-enterprises/sg-cyber-safe-programme/cybersecurity-certification-for-organisations/ciso-as-a-service-to-develop-cybersecurity-health-plan/" target="_blank" rel="noopener">CISO-as-a-Service</a>: consultancy and funding for eligible businesses.</p>
+    <p><a href="https://www.pdpc.gov.sg/required-to-notify-the-pdpc" target="_blank" rel="noopener">PDPC</a>: when and how to report a personal data breach.</p>
+  </details>
+  <details><summary>My data</summary>
+    <p>Your answers are saved only in this browser on this device. The page does not send them anywhere. Clearing your browser data deletes them.</p>
+    <div class="row" style="margin-top:12px"><button class="btn" type="button" id="backup">Download backup</button><button class="btn" type="button" id="restore">Restore backup</button><button class="btn danger" type="button" id="clear">Clear all</button><input type="file" id="file" accept="application/json,.json" aria-label="Backup file" hidden></div>
+  </details>
+  <p>An independent tool. It is not made or endorsed by CSA, and it is not legal advice.</p>
+  <p>Build #7 in the Reflection builds series · For vendors: <a href="https://flowstarts2020.github.io/vendor-risk-register/" target="_blank" rel="noopener">#6b Vendor Risk Register</a> · Next: <a href="https://flowstarts2020.github.io/action-sprint/" target="_blank" rel="noopener">#8a Action Sprint</a></p>
+</footer>
+<div id="toast" role="status" hidden><span id="toastT"></span><button type="button" id="undo">Undo</button></div>
+<script>
+{
+const KEY='heightened-alert-check.v1',$=i=>document.getElementById(i);
+const M=[['lock','Lock Down','Make it harder for attackers to succeed.'],['find','Find First','Discover weaknesses before attackers do.'],['fast','Fix Fast','Close weaknesses before attackers use them.'],['ready','Be Ready','Limit the damage and prepare to recover.']];
+const A={yes:'Yes',partly:'Partly',no:'No',unsure:'Not sure',na:"Doesn't apply"};
+const DAYS={1:7,2:30,3:90},GROUP={1:'Do first',2:'Do next',3:'Then plan'};
+// id, measure, urgency (1 most urgent), question, what "Yes" means, short name for the report, first step
+const Q=[
+['exposed','lock',1,'Do you know everything you have open to the internet?','Think of your website, email, remote access, cloud storage, routers and cameras.','Know what is open to the internet','List everything that can be reached from the internet. Turn off what you do not need.'],
+['accounts','lock',1,'Are unused accounts and services switched off?','This includes accounts of people who have left, and old test or shared logins.','Switch off unused accounts and services','Compare your account list with current staff. Disable every account that has no owner.'],
+['mfa','lock',1,'Is a second login step on for email, remote access and admin accounts?','This is multi-factor authentication (MFA), such as an app code or security key after the password.','Turn on multi-factor authentication','Turn on MFA for admin accounts today, then email, then remote access.'],
+['access','lock',2,'Can people open only what their job needs?','"Yes" means you limit access to sensitive data and review it regularly.','Limit and review who can open what','Start with your most sensitive folder or system. Remove anyone who does not need it.'],
+['network','lock',3,'Are important systems kept apart on your network?','For example, guest Wi-Fi and cameras cannot reach your office computers or servers.','Separate important systems on the network','Ask whoever runs your network to put guest Wi-Fi and smart devices on a separate network.'],
+['vendors','lock',2,'Do you know which service providers can reach your systems or data?','Think of IT support, payroll, web hosting, cloud software and marketing agencies.','List providers with access','List each provider, what they can reach, and who your contact is.'],
+['vendorplan','lock',2,'Have you checked those providers, and planned for one being hacked?','"Yes" means you asked how they protect you, and you know how to cut off their access.','Check providers and plan for a provider breach','Ask your most important provider how they protect your data and how fast they would tell you about a breach.'],
+['assets','find',2,'Do you have an up-to-date list of the systems you rely on?','Devices, software and online services, with someone in charge of each.','Keep a list of systems you rely on','Write down your ten most important systems and who looks after each one.'],
+['scan','find',2,'Do you check your systems for weaknesses regularly?','Start with what faces the internet. Once a year for an audit is not enough.','Check regularly for weaknesses','Ask your IT provider to run a vulnerability scan of your internet-facing systems, then repeat it on a schedule.'],
+['exploited','fast',1,'Would you know quickly if attackers were using a flaw in something you use?','"Yes" means someone follows CSA alerts and fixes those flaws first.','Act first on flaws being used by attackers',"Name one person to read CSA's alerts and compare them with the systems you use."],
+['patch','fast',2,'Do you have a time limit for installing security updates, and meet it?','"Yes" also means someone tests important updates so they do not stop your work.','Set and meet time limits for updates','Turn on automatic updates where it is safe. Set a time limit for the rest.'],
+['interim','fast',2,"If something can't be updated yet, do you protect it another way?",'For example, limit who can reach it, or disconnect it from other systems.','Protect what cannot be updated yet','List anything waiting for an update. Limit access to it until it is fixed.'],
+['old','fast',2,'Have you replaced systems that no longer get security updates?','Old Windows versions, routers and phones are common examples.','Replace systems that no longer get updates','List systems with no more security updates. Replace those facing the internet first.'],
+['data','ready',2,'Do you know what sensitive data you hold, where it is and how it is protected?','Customer, staff and payment records, including copies in email and spreadsheets.','Know what sensitive data you hold','List your sensitive data, where each copy is, and who can open it.'],
+['keep','ready',3,'Do you collect only the personal data you need, and delete it when you no longer need it?','"Yes" means you set how long to keep it, and follow that.','Collect less data and delete what is not needed','Choose one old set of personal data. Check whether you still need it for business or legal reasons.'],
+['monitor','ready',2,'Would someone notice suspicious activity on your systems?','For example, logins from unusual places, with alerts sent to a person who reads them.','Watch for suspicious activity','Turn on login alerts for email and admin accounts. Decide who reads them.'],
+['backup','ready',1,'Do you have secure backups, and have you tried restoring one?','"Yes" means at least one copy is kept where an attacker on your network cannot reach it.','Keep secure backups and test them','Restore one important file from backup this week. Check that one copy is kept apart from your network.'],
+['plan','ready',2,'Do you have a plan for a cyberattack, and have you practised it?','Your team should know who decides, who to call, and how to keep working.','Write and practise an attack plan','Write one page: who decides, who to call, what to disconnect. Talk through one example with your team.'],
+['notify','ready',2,'Do you know who you must tell after an attack, and how fast?','This can include authorities, customers, staff and partners.','Know who to tell and how fast','Read the PDPC page on reporting a breach. Write the contacts and time limits into your plan.']
+].map(([id,m,u,q,tell,short,step])=>({id,m,u,q,tell,short,step}));
+// steps: [id, text, day, date]. A step in both plans has one id, so it is ticked once.
+const FIRST=['urgent','If you know of an exposed system with a flaw under attack, patch it now.'];
+const BEFORE=['Before you change anything','',[
+['approver','Confirm who can approve an emergency change over the holidays, and who is their deputy.'],
+['emergency',"Use emergency change only for what can't wait, such as a flaw under active attack."],
+['rollback','Have a backup and a rollback plan before you touch anything.'],
+['accept',"Can't make the change in time? Limit the exposure, watch it closely, and have management accept the risk until a set date."]]];
+const PLANS={2:['two-week plan','A small IT team with a tight budget, using mostly what you already have.',[
+['Week 1: Close the gaps','',[
+['mfa3','Turn on MFA for admin, email and remote access.','Day 1','Mon 28 Dec'],
+['exposure','List your internet-facing systems and switch off what nobody uses.','Day 2','Tue 29 Dec'],
+['patchnow','Patch what is left, starting with flaws attackers already exploit.','Day 3','Wed 30 Dec'],
+['leavers',"Remove leavers' accounts.",'Day 4','Thu 31 Dec'],
+['autoupdate','Turn on laptop auto-updates.','Day 4','Thu 31 Dec'],
+['weekend','Agree who is on call for the long weekend.','Day 4','Thu 31 Dec']]],
+['Week 2: Prepare the people','',[
+['report','Set up one place to report suspicious emails.','Day 1','Mon 4 Jan'],
+['bank','Finance calls a known number before changing any bank details.','Day 2','Tue 5 Jan'],
+['aitools','Agree which AI tools are allowed, and keep customer data out of the rest.','Day 3','Wed 6 Jan'],
+['timed','Restore one real backup and time it.','Day 4','Thu 7 Jan'],
+['lockout','Spend an hour with your leaders on "we are locked out of everything, who calls whom?"','Day 5','Fri 8 Jan']]]]],
+3:['three-day sprint','The most urgent steps for a small team on a tight budget.',[
+['Day 1: Find','Mon 28 Dec',[
+['people','Get the list of current and former staff from HR, and the vendor list from Finance.'],
+['tools','List your official tools and internet-facing systems, and who can log in to them.'],
+['apps','Export one list of apps that all staff have connected to company email and files.'],
+['adminmfa','Turn on MFA for admin accounts first.']]],
+['Day 2: Close','Tue 29 Dec',[
+['cut','Current staff: cut access they no longer need for their role, starting with admin rights.'],
+['leavers','Former staff: close any account still open.'],
+['shadow','Shadow tools: for all staff, disconnect unknown apps that can read all mail or files.'],
+['vendoraccess','Remove vendor access nobody uses, and change shared passwords.']]],
+['Day 3: Fix and prepare','Wed 30 Dec',[
+['patchnow','Patch internet-facing systems, starting with flaws attackers already exploit.'],
+['ainote','Send all staff one short note: which AI tools are approved, and what data must never go into any others.'],
+['restore','Restore one important file from backup to prove it works.'],
+['oncall','Agree who is on call over the New Year, and who can cut off a vendor.']]]]]};
+// a fuller step in the two-week plan also covers the shorter one in the sprint
+const COVERS={mfa3:'adminmfa',timed:'restore'};
+const planSteps=()=>[FIRST,...BEFORE[2],...PLANS[state.plan][2].flatMap(g=>g[2])];
+const ALLSTEPS=[...new Set([FIRST,...BEFORE[2],...PLANS[2][2].flatMap(g=>g[2]),...PLANS[3][2].flatMap(g=>g[2])].map(x=>x[0]))];
+const RANK={no:0,unsure:1,partly:2};
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const add=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d+n))};
+const isDate=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&add(s,0)===s;
+const nice=s=>{const [y,m,d]=s.split('-').map(Number);return d+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+y};
+const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const blank=()=>({org:'',ask:'',sample:false,items:{},sprint:{},plan:'2'});
+// item: a answer, on date answered, owner, due and step only when edited, fixed date
+function clean(o){
+  if(!o||typeof o!=='object'||!o.items||typeof o.items!=='object')throw Error('format');
+  const s=blank();s.org=str(o.org,100);s.ask=str(o.ask,500);s.sample=o.sample===true;
+  for(const q of Q){const x=o.items[q.id];if(!x||!Object.hasOwn(A,x.a))continue;
+    s.items[q.id]={a:x.a,on:isDate(x.on)?x.on:today(),owner:str(x.owner,80),due:isDate(x.due)?x.due:'',step:str(x.step,400),fixed:isDate(x.fixed)?x.fixed:''}}
+  s.plan=o.plan==='3'?'3':'2';for(const id of ALLSTEPS){const d=o.sprint?.[id];if(isDate(d))s.sprint[id]=d}
+  return s}
+let state=blank(),canSave=true,saver=null,view='start',undoFn=null,tt;
+function load(){try{const r=localStorage.getItem(KEY);if(r)state=clean(JSON.parse(r))}catch(e){canSave=false}$('noSave').hidden=canSave}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));canSave=true}catch(e){canSave=false}$('noSave').hidden=canSave}
+const it=q=>state.items[q.id];
+const isGap=q=>{const x=it(q);return !!x&&x.a in RANK&&!x.fixed};
+const inPlace=q=>{const x=it(q);return !!x&&(x.a==='yes'||!!x.fixed)};
+const urg=q=>it(q).a==='unsure'?1:q.u;
+const due=q=>it(q).due||add(it(q).on,DAYS[urg(q)]);
+const step=q=>it(q).step||(it(q).a==='unsure'?'Find out. Ask whoever looks after your IT, then change your answer.':q.step);
+const gaps=()=>Q.filter(isGap).sort((a,b)=>q3(a)-q3(b));
+const q3=q=>urg(q)*100+q.u*10+RANK[it(q).a];
+const answered=()=>Q.filter(it).length;
+const mName=id=>M.find(m=>m[0]===id)[1];
+const lastOn=()=>Object.values(state.items).reduce((m,x)=>[m,x.on,x.fixed].sort().pop(),'');
+function toast(t,u){clearTimeout(tt);$('toastT').textContent=t;undoFn=u||null;$('undo').hidden=!u;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,u?10000:4000)}
+function swap(next,msg){const old=JSON.stringify(state);state=next;save();draw();toast(msg,()=>{state=clean(JSON.parse(old));save();draw()})}
+
+function drawTiles(){
+  $('tiles').replaceChildren(...M.map(([id,n])=>{
+    const qs=Q.filter(q=>q.m===id),ok=qs.filter(inPlace).length,g=qs.filter(isGap).length,left=qs.filter(q=>!it(q)).length;
+    const b=el('button','tile');b.type='button';b.append(el('b','',n));
+    const bar=el('span','bar');for(const [c,v] of [['ok',ok],['gap',g]]){const i=el('i',c);i.style.width=v/qs.length*100+'%';bar.append(i)}
+    b.append(bar,el('span','',left===qs.length?plural(qs.length,'question'):ok+' in place, '+plural(g,'gap')+(left?', '+left+' to answer':'')));
+    b.onclick=()=>{show('answer');$('m-'+id).scrollIntoView()};return b}));
+  const n=gaps().length;$('navFix').textContent='3. Fix'+(n?' ('+n+')':'');
+  $('exNote').hidden=!state.sample;$('startNote').hidden=answered()>0;
+}
+const spDone=()=>planSteps().filter(([id])=>state.sprint[id]).length;
+const spLine=()=>{const n=PLANS[state.plan][0];return n[0].toUpperCase()+n.slice(1)+': '+spDone()+' of '+planSteps().length+' steps done.'};
+function tick([id,text,day,date],dated){
+  const l=el('label','tick'),i=el('input'),b=el('span');i.type='checkbox';i.id='s-s-'+id;i.checked=!!state.sprint[id];
+  i.onchange=()=>{if(i.checked){state.sprint[id]=today();const c=COVERS[id];if(c)state.sprint[c]??=today()}else delete state.sprint[id];save();spText()};
+  if(day)b.append(el('span','when',day+(dated?', '+date:'')));
+  b.append(el('span','t',text));l.append(i,b);return l}
+function spText(){const n=spDone(),t=planSteps().length;$('spN').textContent=n===t?'All '+n+' steps done.':n+' of '+t+' steps done.'}
+function drawStart(){
+  const dated=today()<='2026-12-28',p=PLANS[state.plan];
+  $('startP').textContent="You haven't missed it. CSA set no deadline. It asked every organisation to act now, and attackers don't wait.";
+  const h=el('p','hint','If you run Windows web servers (IIS), check those first. A patch does not remove an attacker who is already in, so look for signs of a break-in too. '),a=el('a','','CSA alert on IIS, December 2026');
+  a.href='https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-180/';a.target='_blank';a.rel='noopener';h.append(a);
+  $('firstStep').replaceChildren(tick(FIRST),h);
+  $('plan-'+state.plan).checked=true;$('planP').textContent=p[1];
+  $('sprint').replaceChildren(...[BEFORE,...p[2]].map(([h,d,list])=>{const c=el('div','card day'),k=el('h3','',h);if(d&&dated)k.append(' ',el('span','',d));c.append(k,...list.map(x=>tick(x,dated)));
+    if(dated&&h.startsWith('Week 1'))c.append(el('p','sub','Fri 1 Jan: public holiday'));return c}));
+  spText()}
+function drawQs(){
+  $('qs').replaceChildren(...M.map(([id,n,d])=>{
+    const s=el('section','measure');s.id='m-'+id;s.append(el('h2','',n),el('p','',d));
+    Q.filter(q=>q.m===id).forEach(q=>{
+      const c=el('div','card'),f=el('fieldset');f.append(el('legend','',q.q),el('p','tell',q.tell));
+      const o=el('div','opts');
+      for(const a in A){const l=el('label'),r=el('input');r.type='radio';r.name='q-'+q.id;r.value=a;r.id='q-'+q.id+'-'+a;r.checked=it(q)?.a===a;
+        r.onchange=()=>{const x=it(q)||{owner:'',due:'',step:''};state.items[q.id]={...x,a,on:today(),fixed:''};save();drawTiles()};
+        l.append(r,A[a]);o.append(l)}
+      f.append(o);c.append(f);s.append(c)});
+    return s}));
+}
+function field(label,type,id,val,set,rerender){
+  const l=el('label','f',label),i=el(type==='area'?'textarea':'input');if(type==='area')i.rows=2;else i.type=type;
+  i.id=id;i.value=val;i.autocomplete='off';i.maxLength=type==='area'?400:80;
+  i.oninput=()=>{set(i.value);save()};if(rerender)i.onchange=rerender;l.append(i);return l}
+function drawFix(){
+  const g=gaps(),n=answered(),left=Q.length-n,late=g.filter(q=>due(q)<today()).length;
+  $('fixH').textContent=!n?'Answer the questions first':g.length?plural(g.length,'gap')+' to close':left?'No gaps so far':'No open gaps';
+  $('fixP').textContent=!n?'Your gaps will show here, most urgent first.':(late?late+' overdue. ':'')+(left?plural(left,'question')+' still to answer. ':'')+(g.length?'Give each one an owner and a date.':'Check again next month.');
+  const box=$('gaps');box.replaceChildren();
+  for(const u of [1,2,3]){const list=g.filter(q=>urg(q)===u);if(!list.length)continue;
+    box.append(el('h3','group',GROUP[u]));
+    list.forEach(q=>{const x=it(q),c=el('div','card gap'),tag=el('p','tag',mName(q.m)+' · ');tag.append(el('span',x.a,'You said: '+A[x.a]));
+      const h=el('h3','',q.short);c.append(tag,h);
+      if(due(q)<today())c.append(el('p','late','Overdue since '+nice(due(q))));
+      c.append(field('First step','area','s-'+q.id,step(q),v=>x.step=v.trim()));
+      const two=el('div','two');two.append(field('Owner','text','o-'+q.id,x.owner,v=>x.owner=v),field('Due date','date','d-'+q.id,due(q),v=>{x.due=isDate(v)?v:''},()=>{if(document.activeElement?.id!=='d-'+q.id)drawFix()}));c.append(two);
+      if(q.m==='lock'&&q.id.startsWith('vendor')){const p=el('p','sub'),a=el('a','','Vendor Risk Register');a.href='https://flowstarts2020.github.io/vendor-risk-register/';a.target='_blank';a.rel='noopener';p.style.marginTop='10px';p.append('Track each provider in the ',a,'.');c.append(p)}
+      const r=el('div','row'),b=el('button','btn','Mark as fixed');b.type='button';b.setAttribute('aria-label','Mark as fixed: '+q.short);
+      b.onclick=()=>{const s=structuredClone(state);s.items[q.id].fixed=today();swap(s,'Fixed. Well done.')};
+      r.append(b);c.append(r);box.append(c)})}
+  const fx=Q.filter(q=>it(q)?.fixed);
+  if(fx.length){box.append(el('h3','group','Fixed'));fx.forEach(q=>{const c=el('div','card row'),t=el('p','',q.short+', '+nice(it(q).fixed));t.style.flex='1 1 240px';
+    const b=el('button','btn','Reopen');b.type='button';b.setAttribute('aria-label','Reopen: '+q.short);b.onclick=()=>{it(q).fixed='';save();draw()};c.append(t,b);box.append(c)})}
+}
+function facts(){
+  const g=gaps(),n=answered(),left=Q.length-n,ok=Q.filter(inPlace).length,na=Q.filter(q=>it(q)?.a==='na').length,first=g.filter(q=>urg(q)===1).length;
+  const line=!n?'No questions answered yet.':g.length?'We have '+plural(g.length,'open gap')+'. '+(first?first+' should be done first.':'None are in the "do first" group.'):left?'No gaps found so far.':'No open gaps on the points we checked.';
+  const cover=ok+' in place, '+plural(g.length,'gap')+(na?', '+na+" that don't apply":'')+(left?', '+left+' not answered':'')+', out of '+Q.length+' questions.';
+  return {g,n,line,cover,last:lastOn(),fixed:Q.filter(q=>it(q)?.fixed).length}}
+const DISC="Based on our own answers to an independent checklist drawn from CSA's open letter of 23 December 2026. Not an official CSA assessment, and nothing was scanned or tested. The order of urgency is the checklist's own.";
+const TOP=8;
+function drawSheet(){
+  const f=facts(),s=$('sheet');s.replaceChildren();
+  if(state.sample)s.append(el('p','sub','Made-up example'));
+  s.append(el('h2','','Cyber readiness'+(state.org?': '+state.org:'')),el('p','sub',(f.last?'Last updated '+nice(f.last)+'. Check again by '+nice(add(f.last,30))+'. ':'')+'CSA has raised the national cyber threat alert level to a heightened state.'),el('p','find',f.line),el('p','',f.cover+(f.fixed?' '+f.fixed+' fixed since we first answered.':'')));
+  if(spDone())s.append(el('p','',spLine()));
+  if(state.ask.trim())s.append(el('h3','','What we need from you'),el('p','',state.ask.trim()));
+  s.append(el('h3','',"CSA's four measures"));
+  const t=el('table'),hd=t.createTHead().insertRow();['Measure','In place','Gaps','Not answered'].forEach(x=>{const h=el('th','',x);h.scope='col';hd.append(h)});
+  const tb=t.createTBody();M.forEach(([id,n])=>{const qs=Q.filter(q=>q.m===id),r=tb.insertRow();[n,qs.filter(inPlace).length,qs.filter(isGap).length,qs.filter(q=>!it(q)).length].forEach(v=>r.insertCell().textContent=v)});s.append(t);
+  if(f.g.length){s.append(el('h3','',f.g.length>TOP?'The '+TOP+' most urgent gaps':'Open gaps, most urgent first'));
+    const t2=el('table','gaps'),h2=t2.createTHead().insertRow(),L=['Gap','First step','Owner','Due'];L.forEach(x=>{const h=el('th','',x);h.scope='col';h2.append(h)});
+    const b2=t2.createTBody();f.g.slice(0,TOP).forEach(q=>{const r=b2.insertRow();[q.short,step(q),it(q).owner.trim()||'Not assigned',nice(due(q))+(due(q)<today()?' (overdue)':'')].forEach((v,i)=>{const c=r.insertCell();c.textContent=v;c.dataset.l=L[i]})});s.append(t2);
+    if(f.g.length>TOP){const p=el('p','sub',plural(f.g.length-TOP,'more gap')+' in the full list.');p.style.marginTop='8px';s.append(p)}}
+  const d=el('p','sub',DISC);d.style.marginTop='16px';s.append(d);
+}
+function asText(){const f=facts(),o=[];if(state.sample)o.push('Made-up example');
+  o.push('Cyber readiness'+(state.org?': '+state.org:''));if(f.last)o.push('Last updated '+nice(f.last));o.push('',f.line,f.cover);if(spDone())o.push(spLine());
+  if(state.ask.trim())o.push('','What we need from you: '+state.ask.trim());
+  if(f.g.length){o.push('','Most urgent gaps:');f.g.slice(0,TOP).forEach((q,i)=>o.push((i+1)+'. '+q.short+'. Owner: '+(it(q).owner.trim()||'not assigned')+'. Due: '+nice(due(q))+'.'));if(f.g.length>TOP)o.push('And '+(f.g.length-TOP)+' more.')}
+  o.push('',DISC);return o.join('\n')}
+function show(v){view=v;$('tiles').hidden=v==='start'&&!answered();for(const s of ['start','answer','fix','report'])$(s).hidden=s!==v;
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  if(v==='start')drawStart();if(v==='fix')drawFix();if(v==='report')drawSheet()}
+function draw(){drawTiles();drawQs();$('org').value=state.org;$('ask').value=state.ask;show(view)}
+function goTo(v){show(v);const n=document.querySelector('nav');if(n.getBoundingClientRect().top<=0)document.querySelector('main').scrollIntoView();window.scrollBy(0,-60)}
+
+const hosted=typeof window.claude?.use==='function';
+if(hosted){$('print').hidden=true;window.claude.use('downloads').then(d=>{saver=d},()=>{})}else $('page').hidden=true;
+async function dl(name,text,type){
+  const data=new Blob([text],{type});
+  if(hosted){if(!saver){toast('Downloads are not available here.');return}try{await saver.save({filename:name,data})}catch(e){toast('The file was not saved.')}return}
+  const a=el('a');a.href=URL.createObjectURL(data);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>goTo(b.dataset.v));
+for(const k of ['2','3'])$('plan-'+k).onchange=()=>{state.plan=k;save();drawStart()};
+$('toAnswer').onclick=()=>goTo('answer');
+$('toFix').onclick=()=>goTo('fix');
+$('undo').onclick=()=>{$('toast').hidden=true;undoFn?.()};
+$('org').oninput=e=>{state.org=e.target.value;save();drawSheet()};
+$('ask').oninput=e=>{state.ask=e.target.value;save();drawSheet()};
+$('print').onclick=()=>window.print();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(asText());toast('Copied.')}catch(e){toast('Your browser blocked copying.')}};
+$('copyHabits').onclick=async()=>{try{await navigator.clipboard.writeText([...$('habits').children].map(l=>'- '+l.textContent).join('\n'));toast('Copied.')}catch(e){toast('Your browser blocked copying.')}};
+$('page').onclick=()=>dl('cyber-readiness-'+today()+'.html','<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Cyber readiness</title><style>'+document.querySelector('style').textContent+'</style></head><body><main class="wrap">'+$('sheet').outerHTML+'</main></body></html>','text/html');
+$('csv').onclick=()=>{const c=v=>{v=String(v);if(/^[\s]*[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  dl('cyber-gaps-'+today()+'.csv','\ufeff'+[['Urgency','Measure','Gap','Answer','First step','Owner','Due'],...gaps().map(q=>[GROUP[urg(q)],mName(q.m),q.short,A[it(q).a],step(q),it(q).owner,due(q)])].map(r=>r.map(c).join(',')).join('\r\n'),'text/csv')};
+$('backup').onclick=()=>dl('readiness-check-backup-'+today()+'.json',JSON.stringify(state,null,2),'application/json');
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{swap(clean(JSON.parse(await f.text())),'Backup restored.')}catch(x){toast('That file is not a backup from this page.')}};
+$('clear').onclick=()=>swap(blank(),'All answers cleared.');
+$('exClear').onclick=()=>{view='start';swap(blank(),'Example cleared.')};
+$('exShow').onclick=()=>{const s=blank(),t=today();s.sample=true;s.org='Example Trading Pte Ltd';s.ask='Approve $1,800 a year for off-site backup, and ask all managers to turn on MFA by next Friday.';
+  const a='partly,no,partly,yes,no,yes,partly,yes,no,unsure,yes,yes,partly,partly,no,yes,no,partly,unsure'.split(','),o={mfa:'Mei',accounts:'Mei',exposed:'IT vendor',backup:'Ravi',plan:'Ravi'};
+  Q.forEach((q,i)=>s.items[q.id]={a:a[i],on:t,owner:o[q.id]||'',due:'',step:'',fixed:''});['urgent','approver','rollback','mfa3','adminmfa','exposure','leavers'].forEach(k=>s.sprint[k]=t);view='fix';swap(s,'This is a made-up example.')};
+addEventListener('storage',e=>{if(e.key!==KEY)return;try{state=e.newValue?clean(JSON.parse(e.newValue)):blank();draw()}catch(x){}});
+load();if(gaps().length)view='fix';else if(answered())view='answer';draw();
+}
+</script>
+</body>
+</html>
