@@ -310,7 +310,10 @@ function drawStart(){
   a.href='https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-180/';a.target='_blank';a.rel='noopener';h.append(a);
   const h2=el('p','hint','Also check '),al=(n,x)=>{const k=el('a','',x);k.href='https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-'+n+'/';k.target='_blank';k.rel='noopener';return k};
   h2.append(al(184,'Cisco firewalls'),', ',al(182,'F5 BIG-IP'),' and ',al(178,'Microsoft Exchange Server'),'. CSA says attackers are using flaws in these too.');
-  $('firstStep').replaceChildren(tick(FIRST),h,h2);
+  const h3=el('p','hint','If you run VMware vCenter, update it too. The US cyber agency CISA lists a flaw in it as under attack.');
+  const h4=el('p','hint'),pc=el('a','','Police and CSA warn');pc.href='https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/';pc.target='_blank';pc.rel='noopener';
+  h4.append(pc,' that attackers are using AI tools. If a password or access key may have been exposed, replace it now.');
+  $('firstStep').replaceChildren(tick(FIRST),h,h2,h3,h4);
   $('plan-'+state.plan).checked=true;$('planP').textContent=p[1];
   $('sprint').replaceChildren(...[BEFORE,...p[2]].map(([h,d,list])=>{const c=el('div','card day'),k=el('h3','',h);if(d&&dated)k.append(' ',el('span','',d));c.append(k,...list.map(x=>tick(x,dated)));
     if(dated&&h.startsWith('Week 1'))c.append(el('p','sub','Fri 1 Jan: public holiday'));return c}));
